@@ -89,6 +89,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
   transition: background-color 280ms ease, color 280ms ease;
 }
 

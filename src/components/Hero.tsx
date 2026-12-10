@@ -27,7 +27,7 @@ export function Hero({ site }: HeroProps) {
       ref={sectionRef}
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-center overflow-hidden border-b border-border-subtle bg-bg-primary"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden border-b border-border-subtle bg-bg-primary"
     >
       {/* Subtle architectural background texture */}
       <div
@@ -42,7 +42,7 @@ export function Hero({ site }: HeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 [overflow-anchor:none]"
           >
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-surface px-3.5 py-1.5 text-xs font-medium text-text-muted shadow-xs sm:mb-5">
               <MapPin
@@ -149,7 +149,7 @@ export function Hero({ site }: HeroProps) {
               delay: 0.12,
               ease: [0.22, 1, 0.36, 1],
             }}
-            style={{ y: frameY }}
+            style={{ y: frameY, overflowAnchor: "none" }}
             className="mx-auto hidden w-full max-w-[360px] md:block lg:col-span-5"
           >
             <div className="relative w-full max-w-[360px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#223138] shadow-2xl">
@@ -189,7 +189,7 @@ export function Hero({ site }: HeroProps) {
 
       {/* Subtle Scroll Indicator */}
       <motion.div
-        style={{ opacity: scrollIndicatorOpacity }}
+        style={{ opacity: scrollIndicatorOpacity, overflowAnchor: "none" }}
         className="relative z-10 flex justify-center pb-4 md:absolute md:inset-x-0 md:bottom-5 md:pb-0"
       >
         <a
