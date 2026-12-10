@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUp,
@@ -20,12 +21,7 @@ interface ContactProps {
 
 export function Contact({ site }: ContactProps) {
   const [copied, setCopied] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [submittedMailto, setSubmittedMailto] = useState<string | null>(null);
-  const [submittedName, setSubmittedName] = useState("");
+  const [state, handleSubmit, reset] = useForm("mdkqljdp");
 
   async function handleCopyEmail() {
     try {
@@ -35,46 +31,6 @@ export function Contact({ site }: ContactProps) {
     } catch {
       window.location.href = `mailto:${site.contact.email}`;
     }
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setError("Please fill in your name, email address, and message.");
-      return;
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(trimmedEmail)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-
-    setError(null);
-
-    const subject = `Portfolio Contact from ${trimmedName}`;
-    const body = `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`;
-    const mailtoHref = `mailto:${site.contact.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-
-    setSubmittedName(trimmedName);
-    setSubmittedMailto(mailtoHref);
-
-    window.location.href = mailtoHref;
-  }
-
-  function handleResetForm() {
-    setSubmittedMailto(null);
-    setSubmittedName("");
-    setName("");
-    setEmail("");
-    setMessage("");
-    setError(null);
   }
 
   return (
@@ -109,7 +65,7 @@ export function Contact({ site }: ContactProps) {
                 </p>
 
                 <AnimatePresence mode="wait">
-                  {submittedMailto ? (
+                  {state.succeeded ? (
                     <motion.div
                       key="contact-confirmation"
                       initial={{ opacity: 0, y: 10 }}
@@ -127,26 +83,15 @@ export function Contact({ site }: ContactProps) {
                         />
                         <div>
                           <h3 className="text-base font-bold text-text-primary">
-                            Thanks, {submittedName}! Your message is ready to send.
+                            Message sent
                           </h3>
                           <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
-                            Your default email app should open with your message addressed to{" "}
-                            <span className="font-medium text-text-primary">
-                              {site.contact.email}
-                            </span>
-                            . If it did not open automatically, use the link below or copy my email address.
+                            Thank you! Your message has been sent and I will get back to you as soon as possible.
                           </p>
-                          <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <a
-                              href={submittedMailto}
-                              className="inline-flex items-center gap-2 rounded-lg bg-accent-pine px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-pine-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pine"
-                            >
-                              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Open Email Client</span>
-                            </a>
+                          <div className="mt-4">
                             <button
                               type="button"
-                              onClick={handleResetForm}
+                              onClick={reset}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-bg-surface px-3.5 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pine"
                             >
                               Send another message
@@ -162,7 +107,6 @@ export function Contact({ site }: ContactProps) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       onSubmit={handleSubmit}
-                      noValidate
                       className="mt-6 space-y-4"
                     >
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -179,10 +123,14 @@ export function Contact({ site }: ContactProps) {
                             type="text"
                             required
                             autoComplete="name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
                             placeholder="Your name"
                             className="w-full rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 transition-colors focus:border-accent-pine focus:outline-none focus:ring-2 focus:ring-accent-pine/25"
+                          />
+                          <ValidationError
+                            prefix="Name"
+                            field="name"
+                            errors={state.errors}
+                            className="mt-1.5 text-xs font-medium text-accent-falu-text"
                           />
                         </div>
 
@@ -199,10 +147,14 @@ export function Contact({ site }: ContactProps) {
                             type="email"
                             required
                             autoComplete="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@example.com"
                             className="w-full rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 transition-colors focus:border-accent-pine focus:outline-none focus:ring-2 focus:ring-accent-pine/25"
+                          />
+                          <ValidationError
+                            prefix="Email"
+                            field="email"
+                            errors={state.errors}
+                            className="mt-1.5 text-xs font-medium text-accent-falu-text"
                           />
                         </div>
                       </div>
@@ -219,29 +171,32 @@ export function Contact({ site }: ContactProps) {
                           name="message"
                           rows={4}
                           required
-                          value={message}
-                          onChange={(e) => setMessage(e.target.value)}
                           placeholder="Tell me about the role, project, or question..."
                           className="w-full resize-y rounded-lg border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 transition-colors focus:border-accent-pine focus:outline-none focus:ring-2 focus:ring-accent-pine/25"
                         />
+                        <ValidationError
+                          prefix="Message"
+                          field="message"
+                          errors={state.errors}
+                          className="mt-1.5 text-xs font-medium text-accent-falu-text"
+                        />
                       </div>
 
-                      {error && (
-                        <p
-                          role="alert"
-                          className="text-xs font-medium text-accent-falu-text"
-                        >
-                          {error}
-                        </p>
-                      )}
+                      <ValidationError
+                        errors={state.errors}
+                        className="text-xs font-medium text-accent-falu-text"
+                      />
 
                       <div className="pt-1">
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-2 rounded-lg bg-accent-pine px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-pine-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pine"
+                          disabled={state.submitting}
+                          className="inline-flex items-center gap-2 rounded-lg bg-accent-pine px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-pine-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pine disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           <Send className="h-4 w-4" aria-hidden="true" />
-                          <span>Send Message</span>
+                          <span>
+                            {state.submitting ? "Sending..." : "Send Message"}
+                          </span>
                         </button>
                       </div>
                     </motion.form>
