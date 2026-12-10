@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  /* Day Mode (Nordic Birch) */
+  --bg-primary: #F6F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #EEF1EE;
+  --bg-surface-subtle: #EEF1EE;
+  --border-subtle: #DCE2DF;
+  --border-strong: #C3CEC9;
+  --text-primary: #182226;
+  --text-muted: #526066;
+
+  /* Brand & Craft Accents */
+  --accent-pine: #2D5A43;
+  --accent-pine-hover: #234735;
+  --accent-pine-text: #254B38;
+  --accent-pine-soft: rgba(45, 90, 67, 0.12);
+
+  --accent-falu: #9E3323;
+  --accent-falu-text: #9E3323;
+  --accent-falu-soft: rgba(158, 51, 35, 0.12);
+
+  --accent-amber: #E59A3C;
+  --accent-amber-text: #B87219;
+  --accent-amber-soft: rgba(229, 154, 60, 0.16);
+
+  color-scheme: light;
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  /* Night Mode (Deep Slate & Dark Granite) */
+  --bg-primary: #0B1114;
+  --bg-surface: #131D22;
+  --bg-surface-hover: #1A272E;
+  --bg-surface-subtle: #1A272E;
+  --border-subtle: #223138;
+  --border-strong: #31454F;
+  --text-primary: #F1F5F3;
+  --text-muted: #94A3A8;
+
+  /* Brand & Craft Accents (Night Tuned) */
+  --accent-pine: #2D5A43;
+  --accent-pine-hover: #366B50;
+  --accent-pine-text: #62B58A;
+  --accent-pine-soft: rgba(45, 90, 67, 0.28);
+
+  --accent-falu: #9E3323;
+  --accent-falu-text: #E67D6D;
+  --accent-falu-soft: rgba(158, 51, 35, 0.25);
+
+  --accent-amber: #E59A3C;
+  --accent-amber-text: #E59A3C;
+  --accent-amber-soft: rgba(229, 154, 60, 0.20);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-hover: var(--bg-surface-hover);
+  --color-bg-surface-subtle: var(--bg-surface-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-pine: var(--accent-pine);
+  --color-accent-pine-hover: var(--accent-pine-hover);
+  --color-accent-pine-text: var(--accent-pine-text);
+  --color-accent-falu: var(--accent-falu);
+  --color-accent-falu-text: var(--accent-falu-text);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-amber-text: var(--accent-amber-text);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+::selection {
+  background-color: var(--accent-pine);
+  color: #ffffff;
+}
+
+/* Subtle architectural grid texture for editorial depth */
+.bg-nordic-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
