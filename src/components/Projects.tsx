@@ -196,7 +196,7 @@ function ProjectCard({ project, index, onOpenModal }: ProjectCardProps) {
                 transformStyle: "preserve-3d",
               }
         }
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface shadow-editorial transition-[border-color,box-shadow] duration-300 hover:border-accent-pine/60 hover:shadow-[0_18px_42px_-16px_rgba(45,90,67,0.35)] dark:shadow-editorial-dark dark:hover:border-accent-pine-text/45 dark:hover:shadow-[0_20px_44px_-16px_rgba(45,90,67,0.48)]"
+        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface shadow-editorial transition-[border-color,box-shadow] duration-300 hover:border-accent-pine/60 hover:shadow-[0_18px_42px_-16px_rgba(45,90,67,0.35)] dark:border-[#243640] dark:bg-[#0D1519] dark:shadow-editorial-dark dark:hover:border-accent-pine-text/45 dark:hover:shadow-[0_20px_44px_-16px_rgba(45,90,67,0.48)] md:dark:border-border-subtle md:dark:bg-bg-surface"
       >
         {/* Interactive cursor spotlight overlay */}
         {!shouldReduceMotion && (
@@ -550,7 +550,7 @@ export function Projects({ projects }: ProjectsProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-b border-border-subtle bg-bg-surface/40 py-16 sm:py-20"
+      className="border-b border-border-subtle bg-bg-surface/40 py-16 dark:bg-[#142026] sm:py-20 md:dark:bg-bg-surface/40"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

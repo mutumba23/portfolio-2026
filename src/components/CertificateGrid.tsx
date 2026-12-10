@@ -149,7 +149,7 @@ export function CertificateGrid({ certificates }: CertificateGridProps) {
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="border-b border-border-subtle bg-bg-surface/40 py-16 sm:py-20"
+      className="border-b border-border-subtle bg-bg-surface/40 py-16 dark:bg-[#142026] sm:py-20 md:dark:bg-bg-surface/40"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -193,7 +193,7 @@ export function CertificateGrid({ certificates }: CertificateGridProps) {
                   className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-bg-surface">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-bg-surface dark:border-[#243640] dark:bg-[#0D1519] md:dark:border-border-subtle md:dark:bg-bg-surface">
                       {group.icon}
                     </span>
                     <div>
@@ -205,7 +205,7 @@ export function CertificateGrid({ certificates }: CertificateGridProps) {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full border border-border-subtle bg-bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-text-muted">
+                  <span className="rounded-full border border-border-subtle bg-bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-text-muted dark:border-[#243640] dark:bg-[#0D1519] md:dark:border-border-subtle md:dark:bg-bg-surface">
                     {groupCerts.length}{" "}
                     {groupCerts.length === 1 ? "Credential" : "Credentials"}
                   </span>
@@ -229,7 +229,7 @@ export function CertificateGrid({ certificates }: CertificateGridProps) {
                           delay: (idx % 3) * 0.07,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-bg-surface p-4 shadow-editorial transition-colors hover:border-border-strong dark:shadow-editorial-dark"
+                        className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-bg-surface p-4 shadow-editorial transition-colors hover:border-border-strong dark:border-[#243640] dark:bg-[#0D1519] dark:shadow-editorial-dark md:dark:border-border-subtle md:dark:bg-bg-surface"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">

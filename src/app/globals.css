@@ -105,3 +105,12 @@ body {
     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+@media (max-width: 767px) {
+  :is(.dark, [data-theme="dark"]) .bg-nordic-grid {
+    background-image:
+      linear-gradient(to right, rgba(78, 154, 116, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(78, 154, 116, 0.16) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

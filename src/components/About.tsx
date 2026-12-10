@@ -12,7 +12,7 @@ export function About({ site }: AboutProps) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="overflow-hidden border-b border-border-subtle bg-bg-surface/40 py-16 sm:py-20"
+      className="overflow-hidden border-b border-border-subtle bg-bg-surface/40 py-16 dark:bg-[#142026] sm:py-20 md:dark:bg-bg-surface/40"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -78,7 +78,7 @@ export function About({ site }: AboutProps) {
                     delay: 0.12 + idx * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="rounded-xl border border-border-subtle bg-bg-surface px-5 py-3.5 shadow-xs"
+                  className="rounded-xl border border-border-subtle bg-bg-surface px-5 py-3.5 shadow-xs dark:border-[#243640] dark:bg-[#0D1519] md:dark:border-border-subtle md:dark:bg-bg-surface"
                 >
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
                     {item.label}

@@ -31,7 +31,7 @@ export function Hero({ site }: HeroProps) {
     >
       {/* Subtle architectural background texture */}
       <div
-        className="pointer-events-none absolute inset-0 bg-nordic-grid opacity-30"
+        className="pointer-events-none absolute inset-0 bg-nordic-grid opacity-30 dark:opacity-100 md:dark:opacity-30"
         aria-hidden="true"
       />
 
