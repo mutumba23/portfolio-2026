@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Philip Nilsson — Portfolio
 
-## Getting Started
+Personal portfolio website built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**. Showcasing 19+ years in enterprise IT operations alongside hands-on work in Windows 11/Intune migrations, PowerShell & Python automation, AI workflows, and full-stack web development.
 
-First, run the development server:
+**Live site:** [philip-nilsson.vercel.app](https://philip-nilsson.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Tech Stack
+
+| Layer                    | Technologies                                                                           |
+| :----------------------- | :------------------------------------------------------------------------------------- |
+| **Framework**            | Next.js (App Router), React, TypeScript                                                |
+| **Styling & Motion**     | Tailwind CSS, Framer Motion, Lucide Icons                                              |
+| **Forms & Integrations** | Formspree (`@formspree/react`)                                                         |
+| **SEO & Metadata**       | Dynamic `sitemap.ts`, `robots.ts`, Open Graph image generation (`opengraph-image.tsx`) |
+| **Deployment**           | Vercel (auto-deployed from `main`)                                                     |
+
+---
+
+## Key Features
+
+- **Full-Viewport Hero & Scrollytelling Layout:** Responsive layout with a sticky navigation bar, live scroll-progress indicator, and vertical section flow (`Hero` → `Projects` → `Skills` → `About Me` → `Career Journey` → `Certifications` → `Contact`).
+- **Interactive Project Showcase:** Case studies covering enterprise automation tools, Windows 11/Intune migration pipelines, and full-stack web applications with detailed modal previews.
+- **Dark-First Theme with Toggle:** Engineered around a dark forest-slate palette (`#0B1114`) with pine green (`#2D5A43`) and amber (`#E59A3C`) accents, plus an optional light mode toggle.
+- **Direct Contact & CV Download:** Integrated Formspree contact form paired with one-click email copy and direct PDF resume download.
+- **Built-in SEO & Social Previews:** App Router metadata configuration, dynamic XML sitemap, robots rules, and auto-generated `1200×630` Open Graph preview cards.
+
+---
+
+## Project Structure
+
+```text
+portfolio-2026/
+├── public/                     # Static assets (profile photo, project visuals, CV PDF, verification file)
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout, fonts, theme setup, and SEO/Open Graph metadata
+│   │   ├── page.tsx            # Main single-page composition
+│   │   ├── opengraph-image.tsx # Dynamic 1200x630 social preview card generator
+│   │   ├── robots.ts           # Dynamic robots.txt route
+│   │   └── sitemap.ts          # Dynamic sitemap.xml route
+│   ├── components/             # Section & UI components (Header, Hero, Projects, Skills, About, Timeline, Certificates, Contact)
+│   └── data/
+│       └── portfolioData.ts    # Structured content for projects, skills, timeline, and certifications
+├── package.json
+└── tailwind.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone the repository**
 
-## Learn More
+   ```bash
+   git clone [https://github.com/mutumba23/portfolio-2026.git](https://github.com/mutumba23/portfolio-2026.git)
+   cd portfolio-2026
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Start the development server**
 
-## Deploy on Vercel
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Create a production build**
+   ```bash
+   npm run build
+   npm start
+   ```
+
+---
+
+## Deployment
+
+The project is connected to **Vercel**. Any push to the `main` branch triggers an automatic production build and deployment to [philip-nilsson.vercel.app](https://philip-nilsson.vercel.app).
+
+---
+
+## Contact
+
+- **Website:** [philip-nilsson.vercel.app](https://philip-nilsson.vercel.app)
+- **Email:** [philip.nilsson23@gmail.com](mailto:philip.nilsson23@gmail.com)
+- **GitHub:** [@mutumba23](https://github.com/mutumba23)

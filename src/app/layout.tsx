@@ -16,9 +16,41 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://philip-nilsson.vercel.app"),
   title: "Philip Nilsson — Technical Process Specialist & Automation Developer",
   description:
-    "Personal portfolio of Philip Nilsson. 19+ years in global enterprise IT operations, Windows 11/Intune migrations, Python & n8n automation engineering, and full-stack web development.",
+    "19+ years in enterprise IT operations, Windows 11 & Intune migrations, PowerShell/Python automation, AI workflows, and full-stack web development.",
+  keywords: [
+    "Philip Nilsson",
+    "Technical Process Specialist",
+    "IT Automation",
+    "Windows 11 Migration",
+    "Microsoft Intune",
+    "PowerShell",
+    "Python",
+    "Next.js",
+    "n8n",
+    "Älmhult",
+  ],
+  authors: [{ name: "Philip Nilsson", url: "https://philip-nilsson.vercel.app" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://philip-nilsson.vercel.app",
+    siteName: "Philip Nilsson",
+    title: "Philip Nilsson — Technical Process Specialist & Automation Developer",
+    description:
+      "19+ years in enterprise IT operations, Windows 11 & Intune migrations, automation scripting, and full-stack development.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Philip Nilsson — Technical Process Specialist & Automation Developer",
+    description:
+      "19+ years in enterprise IT operations, Windows 11 & Intune migrations, automation scripting, and full-stack development.",
+  },
 };
 
 const themeInitScript = `
